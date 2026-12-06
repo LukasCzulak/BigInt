@@ -23,10 +23,14 @@ FetchContent_Declare(
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
+target_compile_options(BigIntLib PRIVATE -Wall -Wextra -Wshadow)
+
 add_executable(BigIntTests 
   tests/test_BigInt.cpp 
   tests/test_BigInt_add.cpp 
+  tests/test_BigInt_sub.cpp
   tests/test_BigInt_mult.cpp
+  tests/test_BigInt_comparisons.cpp
   tests/test_Lexer.cpp 
   tests/test_Parser.cpp
   tests/test_LargeNumbers.cpp

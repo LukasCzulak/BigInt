@@ -78,3 +78,12 @@ TEST(BigIntTest, SetDigitsThenNormalize) {
 
     EXPECT_EQ(a.num_digits(), 0);
 }
+
+TEST(BigIntTest, IsZero) {
+    BigInt a("0");
+    EXPECT_TRUE(a.is_zero());
+    BigInt b(0);
+    EXPECT_TRUE(b.is_zero());
+    BigInt c;
+    EXPECT_TRUE(c.is_zero());
+}

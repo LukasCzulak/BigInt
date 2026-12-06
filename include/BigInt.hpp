@@ -1,5 +1,6 @@
 #pragma once
 #include <algorithm>
+#include <compare>
 #include <cstdint>
 #include <stdexcept>
 #include <string>
@@ -36,8 +37,15 @@ public:
     // add operator overload
     BigInt operator+(const BigInt& other) const;
 
+    // sub operator overload
+    BigInt operator-(const BigInt& other) const;
+
     // mult operator overload
     BigInt operator*(const BigInt& other) const;
+
+    // comparators
+    bool operator==(const BigInt& other) const = default;
+    std::strong_ordering operator<=>(const BigInt& other) const;
 
     /// @brief function used to access digits.
     /// @param index the index in the number.
@@ -66,4 +74,8 @@ public:
     /// @brief transforms the BigInt to a string
     /// @return the number as a string
     std::string toString() const;
+
+    /// @brief quick check function for comparison with zero
+    /// @return if this BigInt is equal to 0
+    bool is_zero() const;
 };

@@ -35,6 +35,21 @@ public:
     }
 };
 
+/// @brief Node to store an subtraction
+class SubNode : public ASTNode {
+private:
+    std::unique_ptr<ASTNode> left;
+    std::unique_ptr<ASTNode> right;
+
+public:
+    SubNode(std::unique_ptr<ASTNode> l, std::unique_ptr<ASTNode> r)
+        : left(std::move(l)), right(std::move(r)) {}
+
+    BigInt evaluate() const override {
+        return left->evaluate() - right->evaluate();
+    }
+};
+
 /// @brief Node to store a multiplication
 class MultNode : public ASTNode {
 private:

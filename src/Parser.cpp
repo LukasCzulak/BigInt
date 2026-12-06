@@ -13,21 +13,28 @@ Token Parser::peek() const {
 void Parser::step() { current++; }
 
 std::unique_ptr<ASTNode> Parser::parse() {
-    std::unique_ptr<ASTNode> root = parse_addition();
+    std::unique_ptr<ASTNode> root = parse_additive();
     expect(TokenType::END_OF_FILE, "Expected Nothing more, but got something!");
     return root;
 }
 
-std::unique_ptr<ASTNode> Parser::parse_addition() {
-    // get the left side of the (possible) addition
+std::unique_ptr<ASTNode> Parser::parse_additive() {
+    // get the left side of the (possible) addition/subtraction
     std::unique_ptr<ASTNode> left = parse_multiplication();
 
-    // while we see another plus, create the AST to repeatedly add 2 components
-    // for left-to-right evaluation
-    while (peek().type == TokenType::PLUS) {
-        step();  // '+'
+    // while we see another PLUS/MINUS, create the AST to repeatedly add 2
+    // components for left-to-right evaluation
+    while (peek().type == TokenType::PLUS || peek().type == TokenType::MINUS) {
+        TokenType op = peek().type;  // save for later
+
+        step();  // '+' or '-'
         std::unique_ptr<ASTNode> right = parse_multiplication();
-        left = std::make_unique<AddNode>(std::move(left), std::move(right));
+
+        if (op == TokenType::PLUS) {
+            left = std::make_unique<AddNode>(std::move(left), std::move(right));
+        } else {
+            left = std::make_unique<SubNode>(std::move(left), std::move(right));
+        }
     }
 
     return left;
@@ -58,7 +65,7 @@ std::unique_ptr<ASTNode> Parser::parse_primary() {
 
     if (peek().type == TokenType::LPAREN) {
         step();  // '('
-        std::unique_ptr<ASTNode> expr = parse_addition();
+        std::unique_ptr<ASTNode> expr = parse_additive();
         expect(TokenType::RPAREN, "Expected ')' to end parenthesis");
         step();  // ')'
         return expr;

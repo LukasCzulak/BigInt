@@ -9,9 +9,12 @@ This list will keep track of what I still have on my mind. I am not yet sure wha
 
 ## Math operations
 - [ ] (Fast) Exponentiation
-- [ ] Subtraction
+- [X] Subtraction
 - [ ] Division
 - [ ] Modulo
+- [ ] include actual (negative) integers
+- [ ] unary minus
+- [X] comparators
 
 ## Optimizations
 - [ ] Karatsuba

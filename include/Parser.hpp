@@ -18,7 +18,7 @@ private:
 
     /// @brief using recursive descent parsing, starts parsing at addition
     /// precedence level
-    std::unique_ptr<ASTNode> parse_addition();
+    std::unique_ptr<ASTNode> parse_additive();
 
     /// @brief using recursive descent parsing, starts parsing at multiplication
     /// precedence level

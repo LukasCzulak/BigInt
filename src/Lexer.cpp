@@ -22,6 +22,9 @@ std::vector<Token> Lexer::tokenize() {
         } else if (c == '*') {
             tokens.push_back({TokenType::MULT, "*"});
             i++;
+        } else if (c == '-') {
+            tokens.push_back({TokenType::MINUS, "-"});
+            i++;
         } else if (c == '(') {
             tokens.push_back({TokenType::LPAREN, "("});
             i++;

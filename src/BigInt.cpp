@@ -50,6 +50,8 @@ void BigInt::normalize() {
 // returns the number of digits
 size_t BigInt::num_digits() const { return this->digits.size(); }
 
+bool BigInt::is_zero() const { return this->digits.empty(); }
+
 BigInt BigInt::operator+(const BigInt& other) const {
     BigInt res;
     uint8_t carry = 0;
@@ -72,6 +74,37 @@ BigInt BigInt::operator+(const BigInt& other) const {
     if (carry > 0) {
         res.digits[i] = carry;
     }
+
+    res.normalize();
+
+    return res;
+}
+
+BigInt BigInt::operator-(const BigInt& other) const {
+    if (*this < other) {
+        throw std::runtime_error("Subtraction would result in negative value!");
+    }
+
+    BigInt res;
+    bool borrow = false;
+
+    size_t size = this->num_digits();
+    res.set_number_of_digits(size);
+
+    // loop from lowest digit to highest
+    for (size_t i = 0; i < size; ++i) {
+        int8_t diff = static_cast<int>(this->get_digit(i)) -
+                      static_cast<int>(other.get_digit(i)) - borrow;
+
+        borrow = diff < 0;
+        if (diff >= 0) {
+            res.digits[i] = diff;
+        } else {
+            res.digits[i] = 10 + diff;
+        }
+    }
+
+    res.normalize();
 
     return res;
 }
@@ -109,6 +142,24 @@ BigInt BigInt::operator*(const BigInt& other) const {
     return res;
 }
 
+std::strong_ordering BigInt::operator<=>(const BigInt& other) const {
+    // shortcuts: If number digits is not equal, one has to be larger
+    std::strong_ordering cmp_digits = this->num_digits() <=> other.num_digits();
+    if (cmp_digits != 0) {
+        return cmp_digits;
+    }
+
+    for (size_t i = this->num_digits(); i-- > 0;) {
+        std::strong_ordering cmp_single_digit =
+            this->get_digit(i) <=> other.get_digit(i);
+        if (cmp_single_digit != 0) {
+            return cmp_single_digit;
+        }
+    }
+
+    return std::strong_ordering::equal;
+}
+
 int BigInt::toInt() const {
     int acc = 0;
     int multiplier = 1;
@@ -119,6 +170,9 @@ int BigInt::toInt() const {
     return acc;
 }
 std::string BigInt::toString() const {
+    if (this->is_zero()) {
+        return "0";
+    }
     std::string acc = "";
     size_t size = this->num_digits();
     acc.resize(size);

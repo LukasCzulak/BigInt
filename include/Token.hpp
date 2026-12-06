@@ -2,11 +2,11 @@
 #include <optional>
 
 #include "BigInt.hpp"
-#include "Token.hpp"
 
 enum class TokenType {
     NUMBER,
     PLUS,
+    MINUS,
     MULT,
     LPAREN,
     RPAREN,
@@ -17,5 +17,5 @@ enum class TokenType {
 struct Token {
     TokenType type;
     std::string text;
-    std::optional<BigInt> value;
+    std::optional<BigInt> value = std::nullopt;
 };

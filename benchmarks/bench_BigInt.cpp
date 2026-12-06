@@ -36,6 +36,22 @@ static void Benchmark_BigIntAdd(benchmark::State& state) {
     state.SetComplexityN(n);
 }
 
+static void Benchmark_BigIntSub(benchmark::State& state) {
+    // Setup
+    const size_t n = state.range(0);
+    const BigInt a(generate_digits(n, 42));
+    const BigInt b(generate_digits(n, 1337));
+
+    // timed from now
+    for (auto _ : state) {
+        BigInt res = a >= b ? a - b : b - a;
+        // DoNotOptimize such that res is not skipped by compiler.
+        benchmark::DoNotOptimize(res);
+    }
+
+    state.SetComplexityN(n);
+}
+
 static void Benchmark_BigIntMultiply(benchmark::State& state) {
     const size_t n = state.range(0);
     const BigInt a(generate_digits(n, 42));
@@ -91,6 +107,11 @@ static void Benchmark_BigIntPipeline(benchmark::State& state) {
 }
 
 BENCHMARK(Benchmark_BigIntAdd)
+    ->RangeMultiplier(4)
+    ->Range(16, 65536)
+    ->Complexity();
+
+BENCHMARK(Benchmark_BigIntSub)
     ->RangeMultiplier(4)
     ->Range(16, 65536)
     ->Complexity();
